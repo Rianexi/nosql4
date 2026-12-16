@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nosql3
+  cassandra:
+    contact-points: ${CASSANDRA_CONTACT_POINTS:localhost}
+    port: ${CASSANDRA_PORT:9042}
+    local-datacenter: ${CASSANDRA_LOCAL_DATACENTER:datacenter1}
+    request:
+      timeout: 8s
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+library:
+  arango:
+    url: ${ARANGO_URL:http://localhost:8529}
+    user: ${ARANGO_USER:root}
+    password: ${ARANGO_PASSWORD:admin}
+  kv:
+    key-prefix: /library
+    draft-ttl-seconds: 300
+  etcd:
+    endpoint: ${ETCD_ENDPOINT:http://localhost:2379}
+  cassandra:
+    enabled: ${LIBRARY_CASSANDRA_ENABLED:true}
+    keyspace: ${LIBRARY_CASSANDRA_KEYSPACE:library_audit}
+    datacenter: ${CASSANDRA_DATACENTER:datacenter1}
+    bucket-hours: 1
+    default-page-size: 50
+    max-page-size: 200
+  cache:
+    user-settings-ttl-seconds: 600
+    user-settings-max-size: 1000
+  demo-data: true
+
+logging:
+  level:
+    ru.library: INFO

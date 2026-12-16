@@ -1,0 +1,56 @@
+### IntelliJ IDEA ###
+.idea/
+*.iml
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+.kotlin
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+._*
+
+### Local AxonOps Workbench connection ###
+/lab3/
+
+### Build output and runtime files ###
+target/
+*.log
+logs/
+
+### Local environment and credentials ###
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.credentials
+credentials*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks

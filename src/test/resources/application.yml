@@ -1,0 +1,17 @@
+library:
+  kv:
+    key-prefix: /library
+    draft-ttl-seconds: 300
+  etcd:
+    endpoint: http://localhost:2379
+  cache:
+    user-settings-ttl-seconds: 600
+    user-settings-max-size: 1000
+  cassandra:
+    enabled: false
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.cassandra.CassandraAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.cassandra.CassandraDataAutoConfiguration

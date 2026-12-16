@@ -1,0 +1,127 @@
+services:
+  arangodb:
+    image: arangodb:3.12
+    environment:
+      ARANGO_ROOT_PASSWORD: admin
+    ports: ["8529:8529"]
+    volumes: [arangodb-data:/var/lib/arangodb3]
+  couchdb:
+    image: couchdb:3.4.3
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: admin
+    ports: ["5984:5984"]
+    volumes:
+      - couch-data:/opt/couchdb/data
+      - ./docker/couch.ini:/opt/couchdb/etc/local.d/10-single.ini:ro
+  couchdb-replica:
+    image: couchdb:3.4.3
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: admin
+    ports: ["5985:5984"]
+    volumes:
+      - couch-replica-data:/opt/couchdb/data
+      - ./docker/couch.ini:/opt/couchdb/etc/local.d/10-single.ini:ro
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.15
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd0
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd:2380
+      - --initial-cluster=etcd0=http://etcd:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=library-etcd
+    ports: ["2379:2379","2380:2380"]
+    volumes: [etcd-data:/etcd-data]
+    healthcheck:
+      test: ["CMD","etcdctl","endpoint","health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  cassandra1:
+    image: cassandra:4.1
+    container_name: library-cassandra-1
+    environment:
+      CASSANDRA_CLUSTER_NAME: library-cluster
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_SEEDS: cassandra1
+      CASSANDRA_NUM_TOKENS: 16
+      MAX_HEAP_SIZE: 768M
+      HEAP_NEWSIZE: 256M
+    ports: ["9042:9042"]
+    volumes:
+      - cassandra1-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+  cassandra2:
+    image: cassandra:4.1
+    container_name: library-cassandra-2
+    depends_on:
+      cassandra1:
+        condition: service_healthy
+    environment:
+      CASSANDRA_CLUSTER_NAME: library-cluster
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack2
+      CASSANDRA_SEEDS: cassandra1
+      CASSANDRA_NUM_TOKENS: 16
+      MAX_HEAP_SIZE: 768M
+      HEAP_NEWSIZE: 256M
+    ports: ["9043:9042"]
+    volumes:
+      - cassandra2-data:/var/lib/cassandra
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1 && nodetool status | awk '/^UN / {nodes++} END {exit nodes < 2}'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+  cassandra3:
+    image: cassandra:4.1
+    container_name: library-cassandra-3
+    depends_on:
+      cassandra2:
+        condition: service_healthy
+    environment:
+      CASSANDRA_CLUSTER_NAME: library-cluster
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack3
+      CASSANDRA_SEEDS: cassandra1
+      CASSANDRA_NUM_TOKENS: 16
+      MAX_HEAP_SIZE: 768M
+      HEAP_NEWSIZE: 256M
+    ports: ["9044:9042"]
+    volumes:
+      - cassandra3-data:/var/lib/cassandra
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1 && nodetool status | awk '/^UN / {nodes++} END {exit nodes < 3}'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+volumes:
+  arangodb-data:
+  couch-data:
+  couch-replica-data:
+  etcd-data:
+  cassandra1-data:
+  cassandra2-data:
+  cassandra3-data:
