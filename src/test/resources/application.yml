@@ -3,7 +3,7 @@ library:
     key-prefix: /library
     draft-ttl-seconds: 300
   etcd:
-    endpoint: http://localhost:2379
+    endpoint: ${ETCD_ENDPOINT:http://localhost:2379}
   cache:
     user-settings-ttl-seconds: 600
     user-settings-max-size: 1000

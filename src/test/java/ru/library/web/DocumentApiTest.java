@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpEntity;
@@ -26,6 +27,9 @@ import ru.library.kv.KvTemplate;
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
     properties = "library.demo-data=false")
 class DocumentApiTest {
+
+  @Value("${TEST_COUCH_REPLICA_URL:http://localhost:5985}")
+  String couchReplicaUrl;
   @Autowired private TestRestTemplate rest;
   @Autowired private ObjectMapper mapper;
   @Autowired private CouchStore couch;
@@ -149,7 +153,7 @@ class DocumentApiTest {
     String revision = api().getForObject(documentPath, ObjectNode.class).path("_rev").asText();
     boolean replicated = false;
     for (int attempt = 0; attempt < 50; attempt++) {
-      JsonNode copy = replica.getForObject("http://localhost:5985/events/" + id, ObjectNode.class);
+      JsonNode copy = replica.getForObject(couchReplicaUrl + "/events/" + id, ObjectNode.class);
       if (copy != null && revision.equals(copy.path("_rev").asText())) {
         replicated = true;
         break;

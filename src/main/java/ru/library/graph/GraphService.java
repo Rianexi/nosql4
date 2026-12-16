@@ -10,6 +10,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 
 /** ArangoDB graph projection for library users, events and orders. */
 @Service
@@ -21,30 +22,31 @@ public class GraphService implements ApplicationRunner {
   public GraphService(ObjectMapper mapper, @Value("${library.arango.url:http://localhost:8529}") String url,
       @Value("${library.arango.user:root}") String user, @Value("${library.arango.password:admin}") String password) {
     this.mapper = mapper;
-    this.http = RestClient.builder().baseUrl(url).defaultHeaders(h ->
-        h.setBasicAuth(user, password)).build();
+    this.http = RestClient.builder().baseUrl(url)
+        .requestFactory(new SimpleClientHttpRequestFactory())
+        .defaultHeaders(h -> h.setBasicAuth(user, password)).build();
   }
 
   @Override public void run(ApplicationArguments args) {
     try {
       http.post().uri("/_api/database").contentType(MediaType.APPLICATION_JSON)
-          .body(Map.of("name", "library_graph")).retrieve().toBodilessEntity();
+          .body(jsonBytes(Map.of("name", "library_graph"))).retrieve().toBodilessEntity();
     } catch (Exception ignored) { }
     for (String c : new String[]{"users", "events", "orders", "interactions", "follows", "views", "purchases", "attends"}) {
       try { http.post().uri(DB + "/_api/collection").contentType(MediaType.APPLICATION_JSON)
-          .body(Map.of("name", c, "type", c.equals("users") || c.equals("events") || c.equals("orders") || c.equals("interactions") ? 2 : 3))
+          .body(jsonBytes(Map.of("name", c, "type", c.equals("users") || c.equals("events") || c.equals("orders") || c.equals("interactions") ? 2 : 3)))
           .retrieve().toBodilessEntity(); } catch (Exception ignored) { }
     }
     try {
       http.post().uri(DB + "/_api/gharial").contentType(MediaType.APPLICATION_JSON)
-          .body(Map.of("name", "social", "edgeDefinitions", new Object[]{
+          .body(jsonBytes(Map.of("name", "social", "edgeDefinitions", new Object[]{
               Map.of("collection", "follows", "from", new String[]{"users"}, "to", new String[]{"users"}),
               Map.of("collection", "views", "from", new String[]{"users"}, "to", new String[]{"events"}),
               Map.of("collection", "purchases", "from", new String[]{"users"}, "to", new String[]{"orders"}),
-              Map.of("collection", "attends", "from", new String[]{"users"}, "to", new String[]{"events"})}))
+              Map.of("collection", "attends", "from", new String[]{"users"}, "to", new String[]{"events"})})))
           .retrieve().toBodilessEntity();
       http.post().uri(DB + "/_api/index?collection=users").contentType(MediaType.APPLICATION_JSON)
-          .body(Map.of("type", "persistent", "fields", new String[]{"externalId"}, "unique", true))
+          .body(jsonBytes(Map.of("type", "persistent", "fields", new String[]{"externalId"}, "unique", true)))
           .retrieve().toBodilessEntity();
     } catch (Exception ignored) { }
   }
@@ -73,7 +75,7 @@ public class GraphService implements ApplicationRunner {
   }
   public JsonNode explain(String user) {
     return http.post().uri(DB + "/_api/explain").contentType(MediaType.APPLICATION_JSON)
-        .body(Map.of("query", "FOR u IN users FILTER u.externalId == @id RETURN u", "bindVars", Map.of("id",user)))
+        .body(jsonBytes(Map.of("query", "FOR u IN users FILTER u.externalId == @id RETURN u", "bindVars", Map.of("id",user))))
         .retrieve().body(JsonNode.class);
   }
   public JsonNode performance(int reads, int updates) {
@@ -94,6 +96,10 @@ public class GraphService implements ApplicationRunner {
   public void deleteEvent(String id) { try { query("FOR c IN ['events','views','attends'] FOR d IN (c=='events' ? (FOR x IN events FILTER x._key==@id RETURN x) : (FOR x IN DOCUMENT(c) FILTER CONTAINS(x._to, CONCAT('/events/',@id)) RETURN x)) REMOVE d IN c", Map.of("id",id)); } catch (RuntimeException ignored) { } }
   private JsonNode query(String q, Map<String,Object> bind) {
     return http.post().uri(DB + "/_api/cursor").contentType(MediaType.APPLICATION_JSON)
-        .body(Map.of("query", q, "bindVars", bind)).retrieve().body(JsonNode.class).path("result");
+        .body(jsonBytes(Map.of("query", q, "bindVars", bind))).retrieve().body(JsonNode.class).path("result");
+  }
+  private byte[] jsonBytes(Object value) {
+    try { return mapper.writeValueAsBytes(value); }
+    catch (java.io.IOException e) { throw new IllegalStateException("Cannot encode ArangoDB request", e); }
   }
 }
