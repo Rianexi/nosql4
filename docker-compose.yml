@@ -43,7 +43,6 @@ services:
       retries: 10
   cassandra1:
     image: cassandra:4.1
-    container_name: library-cassandra-1
     environment:
       CASSANDRA_CLUSTER_NAME: library-cluster
       CASSANDRA_DC: datacenter1
@@ -63,10 +62,6 @@ services:
       start_period: 90s
   cassandra2:
     image: cassandra:4.1
-    container_name: library-cassandra-2
-    depends_on:
-      cassandra1:
-        condition: service_healthy
     environment:
       CASSANDRA_CLUSTER_NAME: library-cluster
       CASSANDRA_DC: datacenter1
@@ -90,10 +85,6 @@ services:
       start_period: 90s
   cassandra3:
     image: cassandra:4.1
-    container_name: library-cassandra-3
-    depends_on:
-      cassandra2:
-        condition: service_healthy
     environment:
       CASSANDRA_CLUSTER_NAME: library-cluster
       CASSANDRA_DC: datacenter1
