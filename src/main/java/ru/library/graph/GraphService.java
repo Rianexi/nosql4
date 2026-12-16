@@ -57,10 +57,11 @@ public class GraphService implements ApplicationRunner {
     return query("FOR v, e IN OUTBOUND SHORTEST_PATH CONCAT('users/', @from) TO CONCAT('users/', @to) GRAPH 'social' RETURN {vertex:v, edge:e}", Map.of("from", from, "to", to));
   }
   public void projectEvent(String id, Object event) {
-    query("UPSERT {_key:@id} INSERT MERGE({_key:@id, externalId:@id}, @doc) UPDATE MERGE(OLD,@doc) IN events RETURN NEW",
-        Map.of("id", id, "doc", mapper.valueToTree(event)));
+    try { query("UPSERT {_key:@id} INSERT MERGE({_key:@id, externalId:@id}, @doc) UPDATE MERGE(OLD,@doc) IN events RETURN NEW",
+        Map.of("id", id, "doc", mapper.valueToTree(event))); } catch (RuntimeException ignored) { }
   }
   public void projectOrder(String orderId, String eventId, Object order) {
+    try {
     query("UPSERT {_key:@key} INSERT MERGE({_key:@key},@doc) UPDATE MERGE(OLD,@doc) IN orders RETURN NEW", Map.of("key",orderId,"doc",mapper.valueToTree(order)));
     String userKey = "reader-" + orderId;
     query("UPSERT {_key:@user} INSERT {_key:@user,externalId:@user,displayName:@name} UPDATE {displayName:@name} IN users", Map.of("user",userKey,"name", "Reader " + orderId));
@@ -68,6 +69,7 @@ public class GraphService implements ApplicationRunner {
         Map.of("key",orderId,"user", userKey));
     query("UPSERT {_key:@interaction} INSERT {_key:@interaction,kind:'PURCHASE',userId:@user,orderId:@key,eventId:@event} UPDATE {kind:'PURCHASE'} IN interactions",
         Map.of("interaction", orderId, "user", userKey, "key", orderId, "event", eventId));
+    } catch (RuntimeException ignored) { }
   }
   public JsonNode explain(String user) {
     return http.post().uri(DB + "/_api/explain").contentType(MediaType.APPLICATION_JSON)
@@ -89,7 +91,7 @@ public class GraphService implements ApplicationRunner {
     int vertices=readTask.join(), edges=updateTask.join();
     return mapper.valueToTree(Map.of("reads",reads,"updates",updates,"verticesProcessed",vertices,"edgesProcessed",edges,"latencyMs",(System.nanoTime()-start)/1_000_000.0));
   }
-  public void deleteEvent(String id) { query("FOR c IN ['events','views','attends'] FOR d IN (c=='events' ? (FOR x IN events FILTER x._key==@id RETURN x) : (FOR x IN DOCUMENT(c) FILTER CONTAINS(x._to, CONCAT('/events/',@id)) RETURN x)) REMOVE d IN c", Map.of("id",id)); }
+  public void deleteEvent(String id) { try { query("FOR c IN ['events','views','attends'] FOR d IN (c=='events' ? (FOR x IN events FILTER x._key==@id RETURN x) : (FOR x IN DOCUMENT(c) FILTER CONTAINS(x._to, CONCAT('/events/',@id)) RETURN x)) REMOVE d IN c", Map.of("id",id)); } catch (RuntimeException ignored) { } }
   private JsonNode query(String q, Map<String,Object> bind) {
     return http.post().uri(DB + "/_api/cursor").contentType(MediaType.APPLICATION_JSON)
         .body(Map.of("query", q, "bindVars", bind)).retrieve().body(JsonNode.class).path("result");

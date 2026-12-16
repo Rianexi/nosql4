@@ -12,8 +12,7 @@ services:
       COUCHDB_PASSWORD: admin
     ports: ["5984:5984"]
     volumes:
-      - couch-data:/opt/couchdb/data
-      - ./docker/couch.ini:/opt/couchdb/etc/local.d/10-single.ini:ro
+      - couch-data-lab4:/opt/couchdb/data
   couchdb-replica:
     image: couchdb:3.4.3
     environment:
@@ -21,8 +20,7 @@ services:
       COUCHDB_PASSWORD: admin
     ports: ["5985:5984"]
     volumes:
-      - couch-replica-data:/opt/couchdb/data
-      - ./docker/couch.ini:/opt/couchdb/etc/local.d/10-single.ini:ro
+      - couch-replica-data-lab4:/opt/couchdb/data
   etcd:
     image: quay.io/coreos/etcd:v3.5.15
     command:
@@ -119,8 +117,8 @@ services:
       start_period: 90s
 volumes:
   arangodb-data:
-  couch-data:
-  couch-replica-data:
+  couch-data-lab4:
+  couch-replica-data-lab4:
   etcd-data:
   cassandra1-data:
   cassandra2-data:
