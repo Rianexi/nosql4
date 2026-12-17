@@ -2,6 +2,7 @@ package ru.library.web;
 
 import java.util.List;
 import java.util.Map;
+import java.security.Principal;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ru.library.model.Event;
@@ -29,8 +30,8 @@ public class EventController {
   }
 
   @GetMapping("/{id}")
-  public EventView open(@PathVariable String id) {
-    return service.open(id);
+  public EventView open(@PathVariable String id, Principal principal) {
+    return service.open(id, principal == null ? null : principal.getName());
   }
 
   @DeleteMapping("/{id}")

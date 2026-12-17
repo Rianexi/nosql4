@@ -52,9 +52,10 @@ public class EventService {
     return new EventView(e, repo.find(e.id()).orElseThrow().modRevision(), 0);
   }
 
-  public EventView open(String id) {
+  public EventView open(String id, String user) {
     Versioned<Event> v = find(id);
     long n = views.increment(id);
+    if (user != null && !user.isBlank()) graph.recordView(user, id);
     return new EventView(v.value(), v.modRevision(), n);
   }
 
