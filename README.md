@@ -4,7 +4,17 @@
 
 Запустите `docker compose up -d`, затем приложение. ArangoDB доступна на `localhost:8529` (root/admin). Spring на старте создаёт `library_graph`, вершины `users/events/orders/interactions`, рёбра `follows/views/purchases/attends`, named graph `social` и persistent index по `users.externalId`.
 
-API: `GET /api/graph/reachable/{user}?types=FOLLOWS,VIEWED&depth=3` выполняет ограниченный типами обход; `GET /api/graph/shortest?from=a&to=b` ищет кратчайший путь; `POST /api/graph/experiment?reads=100&updates=100` возвращает задержку и счётчики обработанных вершин/рёбер. Удаление события удаляет связанные графовые документы. Параметры подключения: `ARANGO_URL`, `ARANGO_USER`, `ARANGO_PASSWORD`.
+Графовые маршруты (Basic Auth, manager):
+
+- `GET /api/graph/reachable/{user}?types=FOLLOWS,VIEWED&depth=3` — достижимые вершины по разрешённым типам рёбер.
+- `GET /api/graph/shortest?from=loginA&to=loginB` — кратчайший путь.
+- `POST|DELETE /api/graph/follows/{login}` — подписаться на пользователя / отписаться от него.
+- `POST /api/graph/attends/{eventId}` — отметить посещение; открытие `GET /api/events/{id}` записывает просмотр текущего login.
+- `GET /api/graph/explain?user=...` и `/api/graph/explain/compare?user=...` — план с persistent index и сравнение с collection scan.
+- `POST /api/graph/experiment?reads=100&updates=100` — warmup и три измерительные серии с параллельным чтением и созданием связей между разными пользователями.
+- `GET /api/graph/status`, `GET /api/graph/sync/pending`, `POST /api/graph/sync/repair` — состояние графа, очередь несинхронизированных объектов и повторная проекция.
+
+Параметры подключения: `ARANGO_URL`, `ARANGO_USER`, `ARANGO_PASSWORD`. Профиль читателя идентифицируется стабильным SHA-256 ключом от исходного `readerCard`; заказы одного читателя связаны с одной вершиной пользователя.
 
 Приложение заявок библиотеки: Java 17+, Spring Boot, CouchDB, Etcd и Cassandra.
 CRUD API, интерфейс, временные заявки, настройки и счётчики из первых лабораторных сохранены.
