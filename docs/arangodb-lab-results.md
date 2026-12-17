@@ -10,9 +10,10 @@
 |---|---:|---:|---|
 | `AuditPageTokenCodecTest` | 3 | 0 | PASS |
 | `HourBucketsTest` | 1 | 0 | PASS |
+| `GraphApiTest` | 3 | 0 | PASS |
 | `OrderServiceConcurrencyTest` | 1 | 0 | PASS |
 | `DocumentApiTest` | 3 | 0 | PASS |
-| **Всего** | **8** | **0** | **PASS** |
+| **Всего** | **11** | **0** | **PASS** |
 
 Тестовый контейнер подключается к Compose сети по DNS-именам `couchdb`, `couchdb-replica`, `etcd` и `arangodb`. Для реплики API тест получает `TEST_COUCH_REPLICA_URL`; тестовая конфигурация Etcd использует `ETCD_ENDPOINT`. Эти параметры устраняют скрытые зависимости от `localhost` внутри изолированного контейнера.
 
