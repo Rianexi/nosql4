@@ -15,13 +15,13 @@ import ru.library.couch.CouchStore;
 import ru.library.exception.ConflictException;
 import ru.library.exception.NotFoundException;
 import ru.library.exception.ValidationException;
+import ru.library.graph.GraphService;
 import ru.library.model.Event;
 import ru.library.model.EventStatus;
 import ru.library.model.Order;
 import ru.library.model.OrderStatus;
 import ru.library.web.dto.OrderRequest;
 import ru.library.web.dto.PlaceOrderResult;
-import ru.library.graph.GraphService;
 
 @Repository
 public class OrderRepository {

@@ -1,0 +1,46 @@
+﻿{
+    "result":  [
+                   {
+                       "found":  100000,
+                       "last":  "profile-99999"
+                   }
+               ],
+    "hasMore":  false,
+    "cached":  false,
+    "extra":  {
+                  "warnings":  [
+
+                               ],
+                  "stats":  {
+                                "writesExecuted":  0,
+                                "writesIgnored":  0,
+                                "documentLookups":  100000,
+                                "seeks":  0,
+                                "scannedFull":  0,
+                                "scannedIndex":  100000,
+                                "searchParallelism":  1,
+                                "cursorsCreated":  1,
+                                "cursorsRearmed":  99999,
+                                "cacheHits":  0,
+                                "cacheMisses":  0,
+                                "filtered":  0,
+                                "httpRequests":  0,
+                                "executionTime":  0.28209811600027024,
+                                "peakMemoryUsage":  1933312,
+                                "intermediateCommits":  0
+                            },
+                  "profile":  {
+                                  "initializing":  1.3090002539684065E-06,
+                                  "parsing":  7.3285999860672746E-05,
+                                  "optimizing ast":  6.9280004026950337E-06,
+                                  "loading collections":  1.7729999854054768E-05,
+                                  "instantiating plan":  4.4350999814923853E-05,
+                                  "optimizing plan":  0.00022129900025902316,
+                                  "instantiating executors":  6.6554999648360536E-05,
+                                  "executing":  0.28165623099994264,
+                                  "finalizing":  2.4316000235558022E-05
+                              }
+              },
+    "error":  false,
+    "code":  201
+}

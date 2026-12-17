@@ -43,10 +43,17 @@ services:
       retries: 10
   cassandra1:
     image: cassandra:4.1
+    entrypoint:
+      - /bin/bash
+      - -c
+      - >
+        sed -i -E 's/^allocate_tokens_for_local_replication_factor:.*/# allocate_tokens_for_local_replication_factor: 0/' /etc/cassandra/cassandra.yaml &&
+        exec /usr/local/bin/docker-entrypoint.sh cassandra -f
     environment:
       CASSANDRA_CLUSTER_NAME: library-cluster
       CASSANDRA_DC: datacenter1
       CASSANDRA_RACK: rack1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
       CASSANDRA_SEEDS: cassandra1
       CASSANDRA_NUM_TOKENS: 16
       MAX_HEAP_SIZE: 768M
@@ -62,10 +69,20 @@ services:
       start_period: 90s
   cassandra2:
     image: cassandra:4.1
+    depends_on:
+      cassandra1:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - -c
+      - >
+        sed -i -E 's/^allocate_tokens_for_local_replication_factor:.*/# allocate_tokens_for_local_replication_factor: 0/' /etc/cassandra/cassandra.yaml &&
+        exec /usr/local/bin/docker-entrypoint.sh cassandra -f
     environment:
       CASSANDRA_CLUSTER_NAME: library-cluster
       CASSANDRA_DC: datacenter1
       CASSANDRA_RACK: rack2
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
       CASSANDRA_SEEDS: cassandra1
       CASSANDRA_NUM_TOKENS: 16
       MAX_HEAP_SIZE: 768M
@@ -85,10 +102,20 @@ services:
       start_period: 90s
   cassandra3:
     image: cassandra:4.1
+    depends_on:
+      cassandra2:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - -c
+      - >
+        sed -i -E 's/^allocate_tokens_for_local_replication_factor:.*/# allocate_tokens_for_local_replication_factor: 0/' /etc/cassandra/cassandra.yaml &&
+        exec /usr/local/bin/docker-entrypoint.sh cassandra -f
     environment:
       CASSANDRA_CLUSTER_NAME: library-cluster
       CASSANDRA_DC: datacenter1
       CASSANDRA_RACK: rack3
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
       CASSANDRA_SEEDS: cassandra1
       CASSANDRA_NUM_TOKENS: 16
       MAX_HEAP_SIZE: 768M

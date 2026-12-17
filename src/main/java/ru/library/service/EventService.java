@@ -6,13 +6,13 @@ import org.springframework.stereotype.Service;
 import ru.library.exception.ConflictException;
 import ru.library.exception.NotFoundException;
 import ru.library.exception.ValidationException;
+import ru.library.graph.GraphService;
 import ru.library.kv.Versioned;
 import ru.library.model.Event;
 import ru.library.model.EventStatus;
 import ru.library.repo.DraftRepository;
 import ru.library.repo.EventRepository;
 import ru.library.web.dto.EventView;
-import ru.library.graph.GraphService;
 
 @Service
 public class EventService {
@@ -22,7 +22,8 @@ public class EventService {
   private final DraftRepository drafts;
   private final GraphService graph;
 
-  public EventService(EventRepository repo, ViewCounterService views, DraftRepository drafts, GraphService graph) {
+  public EventService(
+      EventRepository repo, ViewCounterService views, DraftRepository drafts, GraphService graph) {
     this.repo = repo;
     this.views = views;
     this.drafts = drafts;

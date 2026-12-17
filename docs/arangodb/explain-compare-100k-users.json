@@ -1,0 +1,320 @@
+﻿{
+    "withIndex":  {
+                      "plan":  {
+                                   "nodes":  [
+                                                 {
+                                                     "type":  "SingletonNode",
+                                                     "dependencies":  [
+
+                                                                      ],
+                                                     "id":  1,
+                                                     "estimatedCost":  1,
+                                                     "estimatedNrItems":  1,
+                                                     "bindParameterVariables":  {
+
+                                                                                }
+                                                 },
+                                                 {
+                                                     "type":  "IndexNode",
+                                                     "dependencies":  [
+                                                                          1
+                                                                      ],
+                                                     "id":  6,
+                                                     "estimatedCost":  17.600850846267612,
+                                                     "estimatedNrItems":  1,
+                                                     "isAsyncPrefetchEnabled":  true,
+                                                     "outVariable":  {
+                                                                         "id":  0,
+                                                                         "name":  "u",
+                                                                         "isFullDocumentFromCollection":  true
+                                                                     },
+                                                     "projections":  [
+
+                                                                     ],
+                                                     "filterProjections":  [
+
+                                                                           ],
+                                                     "count":  false,
+                                                     "producesResult":  true,
+                                                     "readOwnWrites":  false,
+                                                     "useCache":  true,
+                                                     "maxProjections":  5,
+                                                     "collection":  "users",
+                                                     "satellite":  false,
+                                                     "isSatellite":  false,
+                                                     "isSatelliteOf":  null,
+                                                     "strategy":  "document",
+                                                     "needsGatherNodeSort":  false,
+                                                     "indexCoversProjections":  false,
+                                                     "indexCoversOutProjections":  false,
+                                                     "indexCoversFilterProjections":  false,
+                                                     "indexes":  [
+                                                                     {
+                                                                         "id":  "310",
+                                                                         "type":  "persistent",
+                                                                         "name":  "idx_1884831128107352064",
+                                                                         "fields":  [
+                                                                                        "externalId"
+                                                                                    ],
+                                                                         "selectivityEstimate":  1,
+                                                                         "unique":  true,
+                                                                         "sparse":  false,
+                                                                         "deduplicate":  true,
+                                                                         "estimates":  true,
+                                                                         "cacheEnabled":  false
+                                                                     }
+                                                                 ],
+                                                     "condition":  {
+                                                                       "type":  "n-ary or",
+                                                                       "typeID":  63,
+                                                                       "subNodes":  [
+                                                                                        {
+                                                                                            "type":  "n-ary and",
+                                                                                            "typeID":  62,
+                                                                                            "subNodes":  [
+                                                                                                             {
+                                                                                                                 "type":  "compare ==",
+                                                                                                                 "typeID":  25,
+                                                                                                                 "excludesNull":  false,
+                                                                                                                 "subNodes":  [
+                                                                                                                                  {
+                                                                                                                                      "type":  "attribute access",
+                                                                                                                                      "typeID":  35,
+                                                                                                                                      "name":  "externalId",
+                                                                                                                                      "subNodes":  [
+                                                                                                                                                       {
+                                                                                                                                                           "type":  "reference",
+                                                                                                                                                           "typeID":  45,
+                                                                                                                                                           "name":  "u",
+                                                                                                                                                           "id":  0,
+                                                                                                                                                           "subqueryReference":  false
+                                                                                                                                                       }
+                                                                                                                                                   ]
+                                                                                                                                  },
+                                                                                                                                  {
+                                                                                                                                      "type":  "value",
+                                                                                                                                      "typeID":  40,
+                                                                                                                                      "value":  "profile-99999",
+                                                                                                                                      "vTypeID":  4
+                                                                                                                                  }
+                                                                                                                              ]
+                                                                                                             }
+                                                                                                         ]
+                                                                                        }
+                                                                                    ]
+                                                                   },
+                                                     "allCoveredByOneIndex":  false,
+                                                     "sorted":  true,
+                                                     "ascending":  true,
+                                                     "evalFCalls":  true,
+                                                     "waitForSync":  false,
+                                                     "limit":  0,
+                                                     "isLateMaterialized":  false,
+                                                     "lookahead":  1
+                                                 },
+                                                 {
+                                                     "type":  "ReturnNode",
+                                                     "dependencies":  [
+                                                                          6
+                                                                      ],
+                                                     "id":  5,
+                                                     "estimatedCost":  18.600850846267612,
+                                                     "estimatedNrItems":  1,
+                                                     "inVariable":  {
+                                                                        "id":  0,
+                                                                        "name":  "u",
+                                                                        "isFullDocumentFromCollection":  true
+                                                                    },
+                                                     "count":  true
+                                                 }
+                                             ],
+                                   "rules":  [
+                                                 "use-indexes",
+                                                 "remove-filter-covered-by-index",
+                                                 "remove-unnecessary-calculations-2",
+                                                 "async-prefetch"
+                                             ],
+                                   "asyncPrefetchNodes":  1,
+                                   "estimatedCost":  18.600850846267612,
+                                   "estimatedNrItems":  1,
+                                   "collections":  [
+                                                       {
+                                                           "name":  "users",
+                                                           "type":  "read"
+                                                       }
+                                                   ],
+                                   "variables":  [
+                                                     {
+                                                         "id":  1,
+                                                         "name":  "1",
+                                                         "isFullDocumentFromCollection":  false
+                                                     },
+                                                     {
+                                                         "id":  0,
+                                                         "name":  "u",
+                                                         "isFullDocumentFromCollection":  true
+                                                     }
+                                                 ],
+                                   "isModificationQuery":  false
+                               },
+                      "cacheable":  true,
+                      "warnings":  [
+
+                                   ],
+                      "stats":  {
+                                    "rulesExecuted":  59,
+                                    "rulesSkipped":  0,
+                                    "plansCreated":  1,
+                                    "rules":  {
+
+                                              },
+                                    "peakMemoryUsage":  0,
+                                    "executionTime":  0.00024904899964894867
+                                },
+                      "error":  false,
+                      "code":  200
+                  },
+    "withoutIndex":  {
+                         "plan":  {
+                                      "nodes":  [
+                                                    {
+                                                        "type":  "SingletonNode",
+                                                        "dependencies":  [
+
+                                                                         ],
+                                                        "id":  1,
+                                                        "estimatedCost":  1,
+                                                        "estimatedNrItems":  1,
+                                                        "bindParameterVariables":  {
+
+                                                                                   }
+                                                    },
+                                                    {
+                                                        "type":  "EnumerateCollectionNode",
+                                                        "dependencies":  [
+                                                                             1
+                                                                         ],
+                                                        "id":  2,
+                                                        "estimatedCost":  127154.5,
+                                                        "estimatedNrItems":  101722,
+                                                        "isAsyncPrefetchEnabled":  true,
+                                                        "random":  false,
+                                                        "indexHint":  {
+                                                                          "forced":  false,
+                                                                          "lookahead":  1,
+                                                                          "type":  "none"
+                                                                      },
+                                                        "outVariable":  {
+                                                                            "id":  0,
+                                                                            "name":  "u",
+                                                                            "isFullDocumentFromCollection":  true
+                                                                        },
+                                                        "projections":  [
+
+                                                                        ],
+                                                        "filter":  {
+                                                                       "type":  "compare ==",
+                                                                       "typeID":  25,
+                                                                       "excludesNull":  false,
+                                                                       "subNodes":  [
+                                                                                        {
+                                                                                            "type":  "attribute access",
+                                                                                            "typeID":  35,
+                                                                                            "name":  "displayName",
+                                                                                            "subNodes":  [
+                                                                                                             {
+                                                                                                                 "type":  "reference",
+                                                                                                                 "typeID":  45,
+                                                                                                                 "name":  "u",
+                                                                                                                 "id":  0,
+                                                                                                                 "subqueryReference":  false
+                                                                                                             }
+                                                                                                         ]
+                                                                                        },
+                                                                                        {
+                                                                                            "type":  "value",
+                                                                                            "typeID":  40,
+                                                                                            "value":  "profile-99999",
+                                                                                            "vTypeID":  4
+                                                                                        }
+                                                                                    ]
+                                                                   },
+                                                        "filterProjections":  [
+                                                                                  {
+                                                                                      "path":  [
+                                                                                                   "displayName"
+                                                                                               ]
+                                                                                  }
+                                                                              ],
+                                                        "count":  false,
+                                                        "producesResult":  true,
+                                                        "readOwnWrites":  false,
+                                                        "useCache":  true,
+                                                        "maxProjections":  5,
+                                                        "collection":  "users",
+                                                        "satellite":  false,
+                                                        "isSatellite":  false,
+                                                        "isSatelliteOf":  null
+                                                    },
+                                                    {
+                                                        "type":  "ReturnNode",
+                                                        "dependencies":  [
+                                                                             2
+                                                                         ],
+                                                        "id":  5,
+                                                        "estimatedCost":  228876.5,
+                                                        "estimatedNrItems":  101722,
+                                                        "inVariable":  {
+                                                                           "id":  0,
+                                                                           "name":  "u",
+                                                                           "isFullDocumentFromCollection":  true
+                                                                       },
+                                                        "count":  true
+                                                    }
+                                                ],
+                                      "rules":  [
+                                                    "move-filters-into-enumerate",
+                                                    "optimize-projections",
+                                                    "async-prefetch"
+                                                ],
+                                      "asyncPrefetchNodes":  1,
+                                      "estimatedCost":  228876.5,
+                                      "estimatedNrItems":  101722,
+                                      "collections":  [
+                                                          {
+                                                              "name":  "users",
+                                                              "type":  "read"
+                                                          }
+                                                      ],
+                                      "variables":  [
+                                                        {
+                                                            "id":  1,
+                                                            "name":  "1",
+                                                            "isFullDocumentFromCollection":  false
+                                                        },
+                                                        {
+                                                            "id":  0,
+                                                            "name":  "u",
+                                                            "isFullDocumentFromCollection":  true
+                                                        }
+                                                    ],
+                                      "isModificationQuery":  false
+                                  },
+                         "cacheable":  true,
+                         "warnings":  [
+
+                                      ],
+                         "stats":  {
+                                       "rulesExecuted":  59,
+                                       "rulesSkipped":  0,
+                                       "plansCreated":  1,
+                                       "rules":  {
+
+                                                 },
+                                       "peakMemoryUsage":  0,
+                                       "executionTime":  0.00014571400060958695
+                                   },
+                         "error":  false,
+                         "code":  200
+                     }
+}

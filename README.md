@@ -11,8 +11,11 @@
 - `POST|DELETE /api/graph/follows/{login}` — подписаться на пользователя / отписаться от него.
 - `POST /api/graph/attends/{eventId}` — отметить посещение; открытие `GET /api/events/{id}` записывает просмотр текущего login.
 - `GET /api/graph/explain?user=...` и `/api/graph/explain/compare?user=...` — план с persistent index и сравнение с collection scan.
-- `POST /api/graph/experiment?reads=100&updates=100` — warmup и три измерительные серии с параллельным чтением и созданием связей между разными пользователями.
+- `GET /api/graph/profile?user=...` — PROFILE обоих запросов: `scannedIndex`, `scannedFull`, `executionTime` и фазы выполнения.
+- `POST /api/graph/experiment?reads=100000&updates=100000&threads=8` — warmup и три измерительные серии с одновременным чтением-обходом и UPSERT связей; лимит 1 000 000 операций на сторону, `threads` 1–64.
 - `GET /api/graph/status`, `GET /api/graph/sync/pending`, `POST /api/graph/sync/repair` — состояние графа, очередь несинхронизированных объектов и повторная проекция.
+
+Подробный отчёт с результатами EXPLAIN/PROFILE на 101 722 пользователях и экспериментом на 100 000 чтений + 100 000 обновлений в каждой из трёх серий: [docs/arangodb-lab-results.md](docs/arangodb-lab-results.md).
 
 Параметры подключения: `ARANGO_URL`, `ARANGO_USER`, `ARANGO_PASSWORD`. Профиль читателя идентифицируется стабильным SHA-256 ключом от исходного `readerCard`; заказы одного читателя связаны с одной вершиной пользователя.
 

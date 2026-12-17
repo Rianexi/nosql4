@@ -1,0 +1,88 @@
+﻿{
+    "withIndex":  {
+                      "result":  [
+                                     "profile-99999"
+                                 ],
+                      "hasMore":  false,
+                      "cached":  false,
+                      "extra":  {
+                                    "warnings":  [
+
+                                                 ],
+                                    "stats":  {
+                                                  "writesExecuted":  0,
+                                                  "writesIgnored":  0,
+                                                  "documentLookups":  1,
+                                                  "seeks":  0,
+                                                  "scannedFull":  0,
+                                                  "scannedIndex":  1,
+                                                  "searchParallelism":  1,
+                                                  "cursorsCreated":  1,
+                                                  "cursorsRearmed":  0,
+                                                  "cacheHits":  0,
+                                                  "cacheMisses":  0,
+                                                  "filtered":  0,
+                                                  "httpRequests":  0,
+                                                  "executionTime":  0.00033619000078033423,
+                                                  "peakMemoryUsage":  0,
+                                                  "intermediateCommits":  0
+                                              },
+                                    "profile":  {
+                                                    "initializing":  1.6600006347289309E-06,
+                                                    "parsing":  5.0679999731073622E-05,
+                                                    "optimizing ast":  4.7619996621506289E-06,
+                                                    "loading collections":  2.1098000615893397E-05,
+                                                    "instantiating plan":  1.6418999621237163E-05,
+                                                    "optimizing plan":  0.00012161700033175293,
+                                                    "instantiating executors":  4.1512999814585783E-05,
+                                                    "executing":  6.2547999732487369E-05,
+                                                    "finalizing":  1.1113000255136285E-05
+                                                }
+                                },
+                      "error":  false,
+                      "code":  201
+                  },
+    "withoutIndex":  {
+                         "result":  [
+
+                                    ],
+                         "hasMore":  false,
+                         "cached":  false,
+                         "extra":  {
+                                       "warnings":  [
+
+                                                    ],
+                                       "stats":  {
+                                                     "writesExecuted":  0,
+                                                     "writesIgnored":  0,
+                                                     "documentLookups":  0,
+                                                     "seeks":  0,
+                                                     "scannedFull":  101722,
+                                                     "scannedIndex":  0,
+                                                     "searchParallelism":  1,
+                                                     "cursorsCreated":  0,
+                                                     "cursorsRearmed":  0,
+                                                     "cacheHits":  0,
+                                                     "cacheMisses":  0,
+                                                     "filtered":  101722,
+                                                     "httpRequests":  0,
+                                                     "executionTime":  0.015034867000395025,
+                                                     "peakMemoryUsage":  0,
+                                                     "intermediateCommits":  0
+                                                 },
+                                       "profile":  {
+                                                       "initializing":  1.4269999155658297E-06,
+                                                       "parsing":  4.4413999603420962E-05,
+                                                       "optimizing ast":  5.0890002967207693E-06,
+                                                       "loading collections":  1.8259000171383377E-05,
+                                                       "instantiating plan":  1.5293999240384437E-05,
+                                                       "optimizing plan":  0.00010495600054127863,
+                                                       "instantiating executors":  3.4202999813714996E-05,
+                                                       "executing":  0.014789681000365817,
+                                                       "finalizing":  3.0708999474882148E-05
+                                                   }
+                                   },
+                         "error":  false,
+                         "code":  201
+                     }
+}

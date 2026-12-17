@@ -30,6 +30,7 @@ class DocumentApiTest {
 
   @Value("${TEST_COUCH_REPLICA_URL:http://localhost:5985}")
   String couchReplicaUrl;
+
   @Autowired private TestRestTemplate rest;
   @Autowired private ObjectMapper mapper;
   @Autowired private CouchStore couch;
